@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/hero.svg" alt="Cathode — a bespoke retro desktop shell with real x86 emulation in the browser" width="100%">
+<img src="docs/media/hero.svg" alt="Cathode — a CRT monitor running the POST screen, then the original desktop with a terminal and a FreeDOS window reading the floppy" width="100%">
 
 <p>
   <a href="https://cathode-kappa.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-boot%20it%20up-ffb000?style=for-the-badge&labelColor=0b0806"></a>
@@ -74,6 +74,38 @@ flowchart LR
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
+## Emulators that behave like apps
+
+| Piece | Detail |
+|---|---|
+| **Sessions** | An emulator window can be put to sleep and resumed later; its state is saved locally and autosaved, so closing the tab does not lose the machine. |
+| **Several at once** | More than one emulator can run side by side; with two or more open, a performance notice explains why things may slow down. |
+| **The floppy bridge** | Files you drop in `/Floppy` (OPFS) are packed into a real 1.44 MB FAT12 image the guest mounts as `A:`, and read back the same way. |
+| **Your own disks** | Bring disk images for v86 or `.jsdos` bundles for js-dos. |
+| **Sandboxed** | Guests get no network and no access to the host. |
+
+<img src="docs/media/divider.svg" width="100%" alt="">
+
+## The browser app, kept safe
+
+Cathode's Browser app fetches pages through its own `/api/proxy` route, and that route is the one place where user input meets the network, so it is defensive by design:
+
+| Guard | Why |
+|---|---|
+| Resolve the host and refuse private ranges: loopback, `10/8`, `172.16/12`, `192.168/16`, link-local, CGNAT and their IPv6 equivalents (`::1`, `fc00::/7`, `fe80::/10`) | No server-side request forgery into the hosting network. |
+| Re-check every redirect hop, at most 5 | A public URL cannot bounce to a private one. |
+| 10 s timeout and a 5 MB body cap (413 above it) | A slow or huge page cannot tie up the function. |
+
+<img src="docs/media/divider.svg" width="100%" alt="">
+
+## Small things
+
+A <kbd>⌘</kbd> <kbd>K</kbd> palette for everything, an <kbd>Alt</kbd> <kbd>Tab</kbd> window switcher, context menus on the desktop, a slow abstract screensaver that any input dismisses (and that respects reduced motion), a hidden Konami-code surprise, and an install hint for the PWA.
+
+Twenty-two Playwright specs cover boot, the shell, window manipulation, files and the file system, the floppy bridge, emulation, autosave and sessions, backup, the browser proxy, mobile and accessibility.
+
+<img src="docs/media/divider.svg" width="100%" alt="">
+
 ## Türkçe özet
 
 **Cathode**, tarayıcıda çalışan, tamamen özgün tasarımlı bir retro işletim sistemi kabuğu. Boot ekranı, masaüstü, pencere yöneticisi, dock ve dahili uygulamalar (Terminal, Dosyalar, Not Defteri, Paint, Medya Oynatıcı) kendine ait amber fosfor arayüzüyle geliyor. Pencerelerin içinde v86 ile gerçek eski sistemler (KolibriOS, FreeDOS), js-dos ile DOS yazılımları açılıyor. Emülatörler internete bağlanamaz. Giriş, veritabanı ve analitik yok; her şey tarayıcında saklanıyor ve tek tıkla `.zip` yedeği alınabiliyor.
@@ -102,5 +134,5 @@ e2e/             Playwright specs
 <div align="center">
 <br>
 <a href="https://github.com/kutluhangil"><img src="docs/media/signature.svg" width="100%" alt="Built by kutluhangil"></a>
-<sub>Original interface · freely licensed guest software only · DOOM shareware served unmodified.</sub>
+<sub>Original interface · freely licensed guest software only · DOOM shareware served unmodified · the screens in the banner are illustrative.</sub>
 </div>
