@@ -50,3 +50,6 @@ next-env.d.ts
 /public/sw.js
 /public/sw.js.map
 .gstack/
+
+deploy/tunnel.env
+deploy/.env

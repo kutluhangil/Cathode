@@ -3,7 +3,7 @@
 <img src="docs/media/hero.svg" alt="Cathode — a CRT monitor running the POST screen, then the original desktop with a terminal and a FreeDOS window reading the floppy" width="100%">
 
 <p>
-  <a href="https://cathode-kappa.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-boot%20it%20up-ffb000?style=for-the-badge&labelColor=0b0806"></a>
+  <a href="https://cathode.kutluhangil.dev"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-boot%20it%20up-ffb000?style=for-the-badge&labelColor=0b0806"></a>
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App%20Router-ff6a00?style=for-the-badge&labelColor=0b0806">
   <img alt="v86" src="https://img.shields.io/badge/v86-WASM%20x86-7dffb2?style=for-the-badge&labelColor=0b0806">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-ffb000?style=for-the-badge&labelColor=0b0806">
@@ -12,7 +12,7 @@
 <p><em>An original retro operating-system shell, with real legacy systems booting inside its windows.<br>
 No account, no database, no analytics. Every byte of state stays on your machine.</em></p>
 
-<a href="https://cathode-kappa.vercel.app"><img src="docs/screenshots/desktop.png" alt="The amber phosphor desktop with windows, dock and system bar" width="100%"></a>
+<a href="https://cathode.kutluhangil.dev"><img src="docs/screenshots/desktop.png" alt="The amber phosphor desktop with windows, dock and system bar" width="100%"></a>
 
 </div>
 
